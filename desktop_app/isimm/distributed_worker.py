@@ -177,6 +177,10 @@ def voice_worker(cfg, commands, events, stop, approvals, talk_gate):
                 "token_sound": max(0.0, time.monotonic() - sound_started),
                 "perceived": total,
             })
+            # Ne jamais laisser une ancienne trame ou un fragment VAD
+            # être interprété comme le début de la question suivante.
+            server.clear_mic()
+            segmenter.reset()
             emit("state", "LISTENING")
             emit("mic", True)
 
