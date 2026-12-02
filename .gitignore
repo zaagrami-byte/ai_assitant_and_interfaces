@@ -7,3 +7,11 @@
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
