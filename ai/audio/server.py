@@ -99,7 +99,10 @@ class AudioServer:
         self._s = settings
         self._lock = threading.Lock()
         self._session: _Session | None = None
-        self._mic: "queue.Queue[bytes]" = queue.Queue(maxsize=500)  # ~10 s de voix
+        # Une file courte évite de rejouer plusieurs secondes de microphone après
+        # une réponse lente. À 20 ms/trame, 25 trames représentent 500 ms.
+        mic_queue_frames = max(1, round(500 / self._s.vad_frame_ms))
+        self._mic: "queue.Queue[bytes]" = queue.Queue(maxsize=mic_queue_frames)
         self._connected = threading.Event()
         self._stop = threading.Event()
         self._listener: socket.socket | None = None
